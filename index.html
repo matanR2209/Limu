@@ -13,7 +13,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>מורה פרטי לכל ילד — הצטרפו לרשימת ההמתנה</title>
+<title>מורה פרטי לכל ילד | הצטרפו לרשימת ההמתנה</title>
 <style>
   :root{
     --bg:#fbfaf7; --card:#ffffff; --ink:#1f2333; --muted:#6b7185; --line:#e7e6ef;
@@ -40,7 +40,7 @@
   input:focus,select:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--soft)}
   .btn{width:100%; margin-top:18px; background:var(--accent); color:#fff; border:none; border-radius:12px; padding:14px; font-size:1.05rem; font-weight:700; cursor:pointer; font-family:inherit; transition:.15s}
   .btn:hover{filter:brightness(1.05)}
-  .hp{position:absolute; left:-9999px}
+  .hp{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
   .success{display:none; text-align:center; padding:20px 6px}
   .success .big{font-size:2.4rem}
   .success h3{margin:8px 0 6px}
@@ -85,9 +85,9 @@
   <div class="hero">
     <div>
       <span class="badge">בקרוב · הרשמה מוקדמת</span>
-      <h1>מורה פרטי לכל ילד — <span class="hl">זמין תמיד, במחיר שכל משפחה יכולה.</span></h1>
-      <p class="subhead">שיעור אישי, חי ומדובר, שמבין איפה הילד תקוע ומתאים את עצמו אליו — כמו מורה פרטי, בלי לתאם שעות ובלי לשלם הון. אנחנו בונים את זה עכשיו.</p>
-      <p class="reassure">✔ ההרשמה ללא התחייבות &nbsp;·&nbsp; ✔ נעדכן אתכם כשנהיה מוכנים &nbsp;·&nbsp; ✔ <strong>נרשמים מקבלים גישה ראשונים</strong></p>
+      <h1>מורה פרטי לכל ילד. <span class="hl">זמין תמיד, במחיר אטרקטיבי.</span></h1>
+      <p class="subhead">שיעור אישי, חי ומדובר, שמבין איפה הילד תקוע ומתאים את עצמו אליו, בלי לתאם שעות ובלי התחייבות. אנחנו בתחילת הדרך, ובונים את זה עכשיו.</p>
+      <p class="reassure">✔ ההרשמה ללא התחייבות &nbsp;·&nbsp; ✔ נעדכן אתכם כשנהיה מוכנים &nbsp;·&nbsp; ✔ נרשמים יקבלו גישה ראשונים</p>
     </div>
 
     <div class="formcard" id="formcard">
@@ -113,13 +113,13 @@
           <!-- honeypot anti-spam -->
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-          <button class="btn" type="submit">רוצה גישה מוקדמת →</button>
+          <button class="btn" type="submit">הצטרפות לרשימת ההמתנה</button>
         </form>
       </div>
       <div class="success" id="successview">
         <div class="big">🎉</div>
         <h3>נרשמתם! תודה רבה</h3>
-        <p>נעדכן אתכם ברגע שנהיה מוכנים. מכירים עוד הורים שזה רלוונטי להם? שתפו אותם 🙏</p>
+        <p>נעדכן אתכם ברגע שנהיה מוכנים.</p>
       </div>
     </div>
   </div>
@@ -136,11 +136,11 @@
 <section class="block">
   <div class="wrap">
     <h2>מה הילד/ה מקבל/ת</h2>
-    <p class="lead">לא עוד סרטון או תרגול משעמם — מורה אמיתי שמדבר, מקשיב ומתאים את עצמו.</p>
+    <p class="lead">לא סרטון ולא תרגול אוטומטי, אלא מורה שמדבר, מקשיב ומתאים את עצמו לילד.</p>
     <div class="cards">
-      <div class="card"><div class="ic">⏰</div><h4>זמין תמיד</h4><p>שיעור פרטי מתי שנוח, בלי לתאם שעות ובלי רשימת המתנה — בשבריר ממחיר מורה פרטי.</p></div>
+      <div class="card"><div class="ic">⏰</div><h4>זמין תמיד</h4><p>שיעור פרטי מתי שנוח, בלי לתאם שעות ובלי רשימת המתנה, במחיר אטרקטיבי.</p></div>
       <div class="card"><div class="ic">🎯</div><h4>מותאם אישית</h4><p>מסביר, עוצר לשאול, מזהה בדיוק איפה הילד/ה תקוע/ה, ומתאים את הקצב והתוכן.</p></div>
-      <div class="card"><div class="ic">👀</div><h4>שקט נפשי להורה</h4><p>אתם רואים איפה הילד/ה חזק/ה ואיפה צריך עזרה — בלי לנחש ובלי להיות המורה בעצמכם.</p></div>
+      <div class="card"><div class="ic">👀</div><h4>שקט נפשי להורה</h4><p>אתם רואים איפה הילד/ה חזק/ה ואיפה צריך עזרה, בלי לנחש ובלי להיות המורה בעצמכם.</p></div>
     </div>
   </div>
 </section>
@@ -151,7 +151,7 @@
     <h2>איך זה עובד</h2>
     <p class="lead">פשוט כמו שיחה.</p>
     <div class="steps">
-      <div class="step"><div class="n"></div><h4>הילד/ה מדבר/ת עם המורה</h4><p>כמו שיעור פרטי בזום — שואלים, עונים, לומדים יחד.</p></div>
+      <div class="step"><div class="n"></div><h4>הילד/ה מדבר/ת עם המורה</h4><p>כמו שיעור פרטי בזום: שואלים, עונים, לומדים יחד.</p></div>
       <div class="step"><div class="n"></div><h4>המורה מתאים בזמן אמת</h4><p>מזהה קושי, מפרק לצעדים קטנים, ומתקדם כשמוכנים.</p></div>
       <div class="step"><div class="n"></div><h4>אתם מקבלים עדכון</h4><p>סיכום קצר של מה נלמד ואיפה כדאי להתמקד.</p></div>
     </div>
@@ -163,8 +163,8 @@
   <div class="wrap">
     <div class="why">
       <h2>למה אנחנו בונים את זה</h2>
-      <p>אנחנו מאמינים שכל ילד/ה מגיע/ה לו/ה מורה פרטי טוב — לא רק מי שיכול להרשות לעצמו. מורה פרטי טוב עולה הון וקשה לתאם, והרבה הורים נשארים לבד מול שיעורי בית שאין להם זמן או ידע אליהם.</p>
-      <p>אנחנו בונים מורה AI שבאמת מלמד — מבין, מתאים, וזוכר — כדי שכל משפחה תוכל להרשות לעצמה עזרה אמיתית. אנחנו בשלבי פיתוח, וההרשמה עוזרת לנו לדעת שאנחנו בכיוון הנכון.</p>
+      <p>אנחנו מאמינים שליווי לימודי אישי לא צריך להיות מותרות. מורה פרטי טוב הוא יקר וקשה לתאם, והרבה הורים נשארים לבד מול שיעורי הבית.</p>
+      <p>אנחנו בונים מורה AI שבאמת מלמד: מבין, מתאים את עצמו, וזוכר. ככה עזרה אישית תוכל להיות נגישה להרבה יותר משפחות. אנחנו בתחילת הדרך, וההרשמה שלכם עוזרת לנו להבין שאנחנו בכיוון הנכון.</p>
     </div>
   </div>
 </section>
@@ -175,8 +175,8 @@
     <h2>שאלות נפוצות</h2>
     <p class="lead">&nbsp;</p>
     <div class="faq">
-      <div class="qa"><h4>כמה זה יעלה?</h4><p>המטרה שלנו היא שבריר ממחיר מורה פרטי. עדיין מגבשים — ונשמח לשמוע מכם מה יהיה הוגן בעיניכם.</p></div>
-      <div class="qa"><h4>לאיזה גיל זה מתאים?</h4><p>מתחילים ביסודי וחטיבה. השאירו את כיתת הילד/ה בטופס — זה עוזר לנו להחליט במה להתמקד קודם.</p></div>
+      <div class="qa"><h4>כמה זה יעלה?</h4><p>המטרה שלנו היא מחיר אטרקטיבי ונגיש. עדיין מגבשים, ונשמח לשמוע מכם מה יהיה הוגן בעיניכם.</p></div>
+      <div class="qa"><h4>לאיזה גיל זה מתאים?</h4><p>מתחילים ביסודי וחטיבה. השאירו את כיתת הילד/ה בטופס, זה עוזר לנו להחליט במה להתמקד קודם.</p></div>
       <div class="qa"><h4>מתי זה יהיה מוכן?</h4><p>אנחנו בפיתוח. מי שנרשם לרשימת ההמתנה יקבל גישה מוקדמת ראשון, וכמובן בלי התחייבות.</p></div>
       <div class="qa"><h4>מה עם הפרטיות של הילד/ה?</h4><p>בטיחות ופרטיות הן בראש סדר העדיפויות שלנו. לא נשתף פרטים ולא נשתמש בהם למטרות אחרות.</p></div>
     </div>
@@ -186,9 +186,9 @@
 <!-- FINAL CTA -->
 <section class="block">
   <div class="wrap finalcta">
-    <h2>רוצים להיות הראשונים?</h2>
-    <p class="lead">הצטרפו לרשימת ההמתנה — לוקח 10 שניות.</p>
-    <a href="#formcard" class="btn" onclick="document.getElementById('email').focus()">הרשמה לרשימת ההמתנה →</a>
+    <h2>רוצים לעקוב מקרוב?</h2>
+    <p class="lead">השאירו פרטים ונעדכן אתכם כשנשיק.</p>
+    <a href="#formcard" class="btn" onclick="document.getElementById('email').focus()">הרשמה לרשימת ההמתנה</a>
   </div>
 </section>
 
@@ -218,7 +218,7 @@
       var data = new FormData(form);
       fetch(action, { method:'POST', body:data, headers:{'Accept':'application/json'} })
         .then(function(r){ if(r.ok){ showSuccess(); } else { alert('משהו השתבש, נסו שוב בבקשה.'); } })
-        .catch(function(){ alert('בעיית רשת — נסו שוב בבקשה.'); });
+        .catch(function(){ alert('בעיית רשת. נסו שוב בבקשה.'); });
     });
   })();
 </script>
