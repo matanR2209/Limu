@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<!--
+  ========= הגדרה מהירה (דקה) לאיסוף ההרשמות =========
+  1. היכנס ל-https://formspree.io  ->  צור טופס חדש (חינם עד 50 הרשמות/חודש).
+  2. העתק את ה-Form ID שתקבל (משהו כמו: xdorwk:)
+  3. בקוד למטה, חפש  YOUR_FORM_ID  והחלף אותו במזהה שלך (יש שתי הופעות — שורת ה-action ושורת ה-fetch).
+  4. פרסם את הקובץ (Netlify Drop / Vercel / GitHub Pages — כולם חינם וגוררים-ומשחררים).
+  * עד שתגדיר — הטופס עובד ב"מצב הדגמה" ומראה הודעת תודה בלי לשמור.
+  * טיפ: הוסף אנליטיקס חינמי (Plausible/GA) כדי לראות יחס המרה (כמה נכנסו מול כמה נרשמו).
+  =====================================================
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מורה פרטי לכל ילד — הצטרפו לרשימת ההמתנה</title>
+<style>
+  :root{
+    --bg:#fbfaf7; --card:#ffffff; --ink:#1f2333; --muted:#6b7185; --line:#e7e6ef;
+    --accent:#5b6cff; --accent-2:#12b886; --warm:#ff9d4d; --soft:#eef0ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; font-family:"Assistant","Heebo","Segoe UI",system-ui,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7}
+  .wrap{max-width:1000px; margin:0 auto; padding:0 22px}
+  a{color:var(--accent)}
+  /* Hero */
+  .hero{padding:56px 0 40px; display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center}
+  .badge{display:inline-block; background:var(--soft); color:var(--accent); font-weight:700; font-size:.8rem; padding:6px 13px; border-radius:999px; margin-bottom:16px}
+  h1{font-size:2.6rem; line-height:1.15; margin:0 0 14px; letter-spacing:-.5px}
+  h1 .hl{color:var(--accent)}
+  .subhead{font-size:1.12rem; color:var(--muted); margin:0 0 24px; max-width:52ch}
+  .reassure{color:var(--muted); font-size:.86rem; margin-top:12px}
+  .reassure strong{color:var(--ink)}
+  /* Form card */
+  .formcard{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:0 20px 50px -30px rgba(31,35,51,.4)}
+  .formcard h3{margin:0 0 4px; font-size:1.2rem}
+  .formcard p.small{margin:0 0 16px; color:var(--muted); font-size:.9rem}
+  label{display:block; font-size:.85rem; font-weight:600; margin:12px 0 5px}
+  input,select{width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:11px; font-family:inherit; font-size:1rem; background:#fff; color:var(--ink)}
+  input:focus,select:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--soft)}
+  .btn{width:100%; margin-top:18px; background:var(--accent); color:#fff; border:none; border-radius:12px; padding:14px; font-size:1.05rem; font-weight:700; cursor:pointer; font-family:inherit; transition:.15s}
+  .btn:hover{filter:brightness(1.05)}
+  .hp{position:absolute; left:-9999px}
+  .success{display:none; text-align:center; padding:20px 6px}
+  .success .big{font-size:2.4rem}
+  .success h3{margin:8px 0 6px}
+  .success p{color:var(--muted); margin:0}
+  /* Trust strip */
+  .trust{display:flex; flex-wrap:wrap; gap:22px; justify-content:center; padding:16px 0 40px; color:var(--muted); font-size:.92rem}
+  .trust span{display:inline-flex; align-items:center; gap:7px}
+  /* Sections */
+  section.block{padding:46px 0; border-top:1px solid var(--line)}
+  h2{font-size:1.7rem; text-align:center; margin:0 0 8px}
+  .lead{text-align:center; color:var(--muted); max-width:60ch; margin:0 auto 30px}
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px}
+  .card .ic{font-size:1.8rem}
+  .card h4{margin:10px 0 6px; font-size:1.1rem}
+  .card p{margin:0; color:var(--muted); font-size:.95rem}
+  .steps{counter-reset:s; display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .step{position:relative; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px}
+  .step .n{counter-increment:s; width:34px; height:34px; border-radius:10px; background:var(--accent); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; margin-bottom:10px}
+  .step .n::before{content:counter(s)}
+  .step h4{margin:0 0 5px} .step p{margin:0; color:var(--muted); font-size:.95rem}
+  .why{background:var(--soft); border-radius:20px; padding:32px; text-align:center}
+  .why p{max-width:62ch; margin:8px auto; color:#3a3f57}
+  .faq{max-width:720px; margin:0 auto}
+  .qa{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 20px; margin-bottom:12px}
+  .qa h4{margin:0 0 5px; font-size:1.02rem}
+  .qa p{margin:0; color:var(--muted); font-size:.95rem}
+  .finalcta{text-align:center; padding:50px 0}
+  .finalcta .btn{display:inline-block; width:auto; padding:15px 40px; text-decoration:none}
+  footer{text-align:center; color:var(--muted); font-size:.82rem; padding:28px 0 44px; border-top:1px solid var(--line)}
+  @media(max-width:820px){
+    .hero{grid-template-columns:1fr; gap:26px; padding-top:36px}
+    h1{font-size:2.05rem}
+    .cards,.steps{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <span class="badge">בקרוב · הרשמה מוקדמת</span>
+      <h1>מורה פרטי לכל ילד — <span class="hl">זמין תמיד, במחיר שכל משפחה יכולה.</span></h1>
+      <p class="subhead">שיעור אישי, חי ומדובר, שמבין איפה הילד תקוע ומתאים את עצמו אליו — כמו מורה פרטי, בלי לתאם שעות ובלי לשלם הון. אנחנו בונים את זה עכשיו.</p>
+      <p class="reassure">✔ ההרשמה ללא התחייבות &nbsp;·&nbsp; ✔ נעדכן אתכם כשנהיה מוכנים &nbsp;·&nbsp; ✔ <strong>נרשמים מקבלים גישה ראשונים</strong></p>
+    </div>
+
+    <div class="formcard" id="formcard">
+      <div id="formview">
+        <h3>הצטרפו לרשימת ההמתנה</h3>
+        <p class="small">השאירו פרטים ונעדכן אתכם ראשונים כשנשיק.</p>
+        <form id="waitlist" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <label for="email">אימייל</label>
+          <input type="email" id="email" name="email" required placeholder="name@email.com">
+
+          <label for="grade">כיתת הילד/ה (לא חובה)</label>
+          <select id="grade" name="grade">
+            <option value="">בחרו…</option>
+            <option>גן / טרום-א׳</option>
+            <option>כיתה א׳</option><option>כיתה ב׳</option><option>כיתה ג׳</option>
+            <option>כיתה ד׳</option><option>כיתה ה׳</option><option>כיתה ו׳</option>
+            <option>חטיבה (ז׳–ט׳)</option><option>תיכון</option>
+          </select>
+
+          <label for="need">מה הכי מאתגר בלימודים? (לא חובה)</label>
+          <input type="text" id="need" name="need" placeholder="למשל: מתמטיקה, אנגלית מדוברת, שיעורי בית…">
+
+          <!-- honeypot anti-spam -->
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <button class="btn" type="submit">רוצה גישה מוקדמת →</button>
+        </form>
+      </div>
+      <div class="success" id="successview">
+        <div class="big">🎉</div>
+        <h3>נרשמתם! תודה רבה</h3>
+        <p>נעדכן אתכם ברגע שנהיה מוכנים. מכירים עוד הורים שזה רלוונטי להם? שתפו אותם 🙏</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust">
+    <span>🎓 מורה אחד-על-אחד</span>
+    <span>🗣️ שיעור חי ומדובר</span>
+    <span>🧠 מתאים את עצמו לילד</span>
+    <span>📈 דיווח להורה</span>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section class="block">
+  <div class="wrap">
+    <h2>מה הילד/ה מקבל/ת</h2>
+    <p class="lead">לא עוד סרטון או תרגול משעמם — מורה אמיתי שמדבר, מקשיב ומתאים את עצמו.</p>
+    <div class="cards">
+      <div class="card"><div class="ic">⏰</div><h4>זמין תמיד</h4><p>שיעור פרטי מתי שנוח, בלי לתאם שעות ובלי רשימת המתנה — בשבריר ממחיר מורה פרטי.</p></div>
+      <div class="card"><div class="ic">🎯</div><h4>מותאם אישית</h4><p>מסביר, עוצר לשאול, מזהה בדיוק איפה הילד/ה תקוע/ה, ומתאים את הקצב והתוכן.</p></div>
+      <div class="card"><div class="ic">👀</div><h4>שקט נפשי להורה</h4><p>אתם רואים איפה הילד/ה חזק/ה ואיפה צריך עזרה — בלי לנחש ובלי להיות המורה בעצמכם.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="block">
+  <div class="wrap">
+    <h2>איך זה עובד</h2>
+    <p class="lead">פשוט כמו שיחה.</p>
+    <div class="steps">
+      <div class="step"><div class="n"></div><h4>הילד/ה מדבר/ת עם המורה</h4><p>כמו שיעור פרטי בזום — שואלים, עונים, לומדים יחד.</p></div>
+      <div class="step"><div class="n"></div><h4>המורה מתאים בזמן אמת</h4><p>מזהה קושי, מפרק לצעדים קטנים, ומתקדם כשמוכנים.</p></div>
+      <div class="step"><div class="n"></div><h4>אתם מקבלים עדכון</h4><p>סיכום קצר של מה נלמד ואיפה כדאי להתמקד.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="block">
+  <div class="wrap">
+    <div class="why">
+      <h2>למה אנחנו בונים את זה</h2>
+      <p>אנחנו מאמינים שכל ילד/ה מגיע/ה לו/ה מורה פרטי טוב — לא רק מי שיכול להרשות לעצמו. מורה פרטי טוב עולה הון וקשה לתאם, והרבה הורים נשארים לבד מול שיעורי בית שאין להם זמן או ידע אליהם.</p>
+      <p>אנחנו בונים מורה AI שבאמת מלמד — מבין, מתאים, וזוכר — כדי שכל משפחה תוכל להרשות לעצמה עזרה אמיתית. אנחנו בשלבי פיתוח, וההרשמה עוזרת לנו לדעת שאנחנו בכיוון הנכון.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="block">
+  <div class="wrap">
+    <h2>שאלות נפוצות</h2>
+    <p class="lead">&nbsp;</p>
+    <div class="faq">
+      <div class="qa"><h4>כמה זה יעלה?</h4><p>המטרה שלנו היא שבריר ממחיר מורה פרטי. עדיין מגבשים — ונשמח לשמוע מכם מה יהיה הוגן בעיניכם.</p></div>
+      <div class="qa"><h4>לאיזה גיל זה מתאים?</h4><p>מתחילים ביסודי וחטיבה. השאירו את כיתת הילד/ה בטופס — זה עוזר לנו להחליט במה להתמקד קודם.</p></div>
+      <div class="qa"><h4>מתי זה יהיה מוכן?</h4><p>אנחנו בפיתוח. מי שנרשם לרשימת ההמתנה יקבל גישה מוקדמת ראשון, וכמובן בלי התחייבות.</p></div>
+      <div class="qa"><h4>מה עם הפרטיות של הילד/ה?</h4><p>בטיחות ופרטיות הן בראש סדר העדיפויות שלנו. לא נשתף פרטים ולא נשתמש בהם למטרות אחרות.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="block">
+  <div class="wrap finalcta">
+    <h2>רוצים להיות הראשונים?</h2>
+    <p class="lead">הצטרפו לרשימת ההמתנה — לוקח 10 שניות.</p>
+    <a href="#formcard" class="btn" onclick="document.getElementById('email').focus()">הרשמה לרשימת ההמתנה →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">מורה פרטי AI · דף בהרשמה מוקדמת · בפיתוח · 2026</div>
+</footer>
+
+<script>
+  (function(){
+    var form = document.getElementById('waitlist');
+    var formview = document.getElementById('formview');
+    var successview = document.getElementById('successview');
+    function showSuccess(){
+      formview.style.display = 'none';
+      successview.style.display = 'block';
+      document.getElementById('formcard').scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var action = form.getAttribute('action');
+      // Demo mode until you paste your Formspree ID
+      if(action.indexOf('YOUR_FORM_ID') !== -1){
+        console.warn('[Landing] Demo mode: replace YOUR_FORM_ID with your Formspree form ID to actually collect signups.');
+        showSuccess();
+        return;
+      }
+      var data = new FormData(form);
+      fetch(action, { method:'POST', body:data, headers:{'Accept':'application/json'} })
+        .then(function(r){ if(r.ok){ showSuccess(); } else { alert('משהו השתבש, נסו שוב בבקשה.'); } })
+        .catch(function(){ alert('בעיית רשת — נסו שוב בבקשה.'); });
+    });
+  })();
+</script>
+</body>
+</html>
